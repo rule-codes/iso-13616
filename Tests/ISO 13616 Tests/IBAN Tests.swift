@@ -1,5 +1,6 @@
-import ISO_13616
 import Testing
+
+@testable import ISO_13616
 
 enum `ISO.13616.IBAN Tests` {}
 
@@ -81,6 +82,9 @@ extension `ISO.13616.IBAN Tests`.Test.`Edge Case` {
         #expect(throws: ISO.`13616`.IBAN.Error.invalidCheckDigits("00")) {
             try ISO.`13616`.IBAN("NL00ABNA0417164300")
         }
+        #expect(throws: ISO.`13616`.IBAN.Error.invalidCheckDigits("01")) {
+            try ISO.`13616`.IBAN("NL01ABNA0417164300")
+        }
         #expect(throws: ISO.`13616`.IBAN.Error.invalidCheckDigits("9A")) {
             try ISO.`13616`.IBAN("NL9AABNA0417164300")
         }
@@ -131,6 +135,43 @@ extension `ISO.13616.IBAN Tests`.Test.`Edge Case` {
     func `non-ASCII characters are refused`() {
         #expect(throws: ISO.`13616`.IBAN.Error.invalidCharacter) {
             try ISO.`13616`.IBAN("NL91ABNA0417164300\u{301}")
+        }
+    }
+}
+
+extension `ISO.13616.IBAN Tests`.Test.Unit {
+
+    @Test
+    func `the paper and electronic forms of one IBAN are equal and describe as the electronic format`() throws {
+        let paper = try ISO.`13616`.IBAN("NL91 ABNA 0417 1643 00")
+        let electronic = try ISO.`13616`.IBAN("NL91ABNA0417164300")
+        #expect(paper == electronic)
+        #expect(paper.description == "NL91ABNA0417164300")
+        #expect(electronic.paper == "NL91 ABNA 0417 1643 00")
+    }
+
+    @Test
+    func `the registry holds 89 countries`() {
+        #expect(ISO.`13616`.Registry.bban.count == 89)
+    }
+}
+
+extension `ISO.13616.IBAN Tests`.Test.`Edge Case` {
+
+    @Test(arguments: [
+        ("nl91  abna", ISO.`13616`.IBAN.Error.invalidCharacter),
+        ("US07  ABNA", .invalidGrouping),
+        ("US07ABNA", .unregisteredCountry("US")),
+        ("NL00ABNA041716430", .invalidLength(country: "NL", expected: 18, found: 17)),
+        ("NL0012345678901234", .invalidCheckDigits("00")),
+        ("NL7212345678901234", .invalidStructure),
+    ])
+    func `checks run in the order characters, spacing, country, length, check digits, structure, checksum`(
+        text: String,
+        refusal: ISO.`13616`.IBAN.Error
+    ) {
+        #expect(throws: refusal) {
+            try ISO.`13616`.IBAN(text)
         }
     }
 }
