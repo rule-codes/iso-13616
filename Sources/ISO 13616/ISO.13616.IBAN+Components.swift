@@ -14,8 +14,12 @@ extension ISO.`13616`.IBAN {
     }
 
     public var paper: String {
-        stride(from: 0, to: value.utf8.count, by: 4)
-            .map { offset in String(value.dropFirst(offset).prefix(4)) }
-            .joined(separator: " ")
+        var paper = ""
+        paper.reserveCapacity(value.utf8.count + value.utf8.count / 4)
+        for (offset, character) in value.enumerated() {
+            if offset > 0, offset.isMultiple(of: 4) { paper.append(" ") }
+            paper.append(character)
+        }
+        return paper
     }
 }
