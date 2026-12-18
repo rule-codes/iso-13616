@@ -1,3 +1,4 @@
+import ISO_3166
 import Testing
 
 @testable import ISO_13616
@@ -12,6 +13,34 @@ extension `ISO.13616.IBAN Tests` {
 }
 
 extension `ISO.13616.IBAN Tests`.Test.Unit {
+
+    @Test
+    func `an ISO 3166 code is accepted as a country`() throws {
+        #expect(try ISO.`13616`.IBAN.Country("NL") == .iso3166(ISO.`3166`.Alpha2("nl")))
+        #expect(try ISO.`13616`.IBAN.Country("nl").value == "NL")
+    }
+
+    @Test
+    func `XK is accepted as a country of the registry`() throws {
+        #expect(try ISO.`13616`.IBAN.Country("XK") == .registry("XK"))
+        #expect(try ISO.`13616`.IBAN("XK051212012345678906").country.value == "XK")
+    }
+
+    @Test
+    func `an unknown code is refused as a country`() {
+        #expect(throws: ISO.`13616`.IBAN.Country.Error.unknown("QQ")) {
+            try ISO.`13616`.IBAN.Country("QQ")
+        }
+    }
+
+    @Test
+    func `every registry country is accepted as a country`() {
+        for code in ISO.`13616`.Registry.bban.keys {
+            #expect(throws: Never.self, "\(code)") {
+                try ISO.`13616`.IBAN.Country(code)
+            }
+        }
+    }
 
     @Test(arguments: [
         "GB82WEST12345698765432",
@@ -38,7 +67,7 @@ extension `ISO.13616.IBAN Tests`.Test.Unit {
     @Test
     func `the components split the electronic format`() throws {
         let iban = try ISO.`13616`.IBAN("NL91ABNA0417164300")
-        #expect(iban.country == "NL")
+        #expect(iban.country.value == "NL")
         #expect(iban.check == "91")
         #expect(iban.bban == "ABNA0417164300")
     }

@@ -4,6 +4,12 @@ extension ISO.`13616`.IBAN {
     public init(_ text: some StringProtocol) throws(ISO.`13616`.IBAN.Error) {
         let value = try Self.electronic(text)
         let country = String(value.prefix(2))
+        let code: ISO.`13616`.IBAN.Country
+        do throws(ISO.`13616`.IBAN.Country.Error) {
+            code = try ISO.`13616`.IBAN.Country(country)
+        } catch {
+            throw .unregisteredCountry(country)
+        }
         guard let structure = ISO.`13616`.Registry.bban[country] else {
             throw .unregisteredCountry(country)
         }
@@ -22,6 +28,7 @@ extension ISO.`13616`.IBAN {
             throw .invalidChecksum
         }
         self.value = value
+        self.country = code
     }
 }
 
