@@ -15,6 +15,14 @@
         }
 
         @Test
+        func `IBAN country from text`() {
+            let text = "DE"
+            Self.record("ISO.`13616`.IBAN.Country.init(_:)", expected: 0) {
+                do throws(ISO.`13616`.IBAN.Country.Error) { Benchmark.consume(try ISO.`13616`.IBAN.Country(text)) } catch {}
+            }
+        }
+
+        @Test
         func `IBAN country`() throws {
             let iban = try ISO.`13616`.IBAN(Self.text)
             Self.record("ISO.`13616`.IBAN.country", expected: 0) { Benchmark.consume(iban.country) }
