@@ -4,6 +4,13 @@ Use this package when you need to check that an IBAN is well formed before you s
 
 Class: standard.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/iso-13616", branch: "main")`
+- `.product(name: "ISO 13616", package: "iso-13616")`
+
 ## Products
 
 - `ISO 13616` (library)
@@ -22,4 +29,6 @@ Class: standard.
 
 - `ISO.13616` (enum)
 - `ISO.13616.IBAN` (struct)
+- `ISO.13616.IBAN.Country` (enum)
+- `ISO.13616.IBAN.Country.Error` (enum)
 - `ISO.13616.IBAN.Error` (enum)
