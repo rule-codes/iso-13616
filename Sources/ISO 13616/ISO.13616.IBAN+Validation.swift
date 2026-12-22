@@ -54,6 +54,6 @@ extension ISO.`13616`.IBAN {
 
     private static func isPaper(_ groups: [some StringProtocol]) -> Bool {
         groups.dropLast().allSatisfy { $0.utf8.count == 4 }
-            && (1...4).contains(groups.last?.utf8.count ?? 0)
+            && groups.suffix(1).allSatisfy { (1...4).contains($0.utf8.count) }
     }
 }

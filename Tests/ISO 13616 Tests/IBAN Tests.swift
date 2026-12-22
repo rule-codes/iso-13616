@@ -1,3 +1,4 @@
+import Foundation
 import ISO_3166
 import Testing
 
@@ -177,6 +178,16 @@ extension `ISO.13616.IBAN Tests`.Test.Unit {
         #expect(paper == electronic)
         #expect(paper.description == "NL91ABNA0417164300")
         #expect(electronic.paper == "NL91 ABNA 0417 1643 00")
+    }
+
+    @Test
+    func `an IBAN encodes as one string in the electronic format and decoding checks it`() throws {
+        let data = try JSONEncoder().encode(try ISO.`13616`.IBAN("NL91 ABNA 0417 1643 00"))
+        #expect(String(decoding: data, as: UTF8.self) == "\"NL91ABNA0417164300\"")
+        #expect(try JSONDecoder().decode(ISO.`13616`.IBAN.self, from: data).value == "NL91ABNA0417164300")
+        #expect(throws: ISO.`13616`.IBAN.Error.invalidChecksum) {
+            try JSONDecoder().decode(ISO.`13616`.IBAN.self, from: Data("\"NL92ABNA0417164300\"".utf8))
+        }
     }
 
     @Test

@@ -4,7 +4,7 @@ extension ISO.`13616`.Registry {
     }
 
     internal static func matches(_ bban: Substring, _ structure: [ISO.`13616`.Registry.Run]) -> Bool {
-        var bytes = bban.utf8[...]
+        var bytes = bban.utf8
         for run in structure {
             let segment = bytes.prefix(run.count)
             guard segment.count == run.count, segment.allSatisfy(run.kind.admits) else {
