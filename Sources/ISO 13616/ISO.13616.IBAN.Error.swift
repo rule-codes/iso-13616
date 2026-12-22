@@ -1,5 +1,5 @@
 extension ISO.`13616`.IBAN {
-    @frozen public enum Error: Swift::Error, Sendable, Equatable {
+    @frozen public enum Error: Swift::Error, Equatable {
         case invalidCharacter
         case invalidGrouping
         case unregisteredCountry(String)
@@ -9,3 +9,5 @@ extension ISO.`13616`.IBAN {
         case invalidChecksum
     }
 }
+
+extension ISO.`13616`.IBAN.Error: Swift.Hashable {}
