@@ -1,4 +1,4 @@
-extension ISO.`13616`.IBAN {
+extension ISO.`13616`.`1`.IBAN {
     @frozen public enum Error: Swift::Error, Equatable {
         case invalidCharacter
         case invalidGrouping
@@ -10,4 +10,4 @@ extension ISO.`13616`.IBAN {
     }
 }
 
-extension ISO.`13616`.IBAN.Error: Swift.Hashable {}
+extension ISO.`13616`.`1`.IBAN.Error: Swift.Hashable {}

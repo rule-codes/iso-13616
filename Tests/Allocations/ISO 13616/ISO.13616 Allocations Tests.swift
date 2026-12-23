@@ -9,62 +9,62 @@
         @Test
         func `IBAN from text`() {
             let text = Self.text
-            Self.record("ISO.`13616`.IBAN.init(_:)", expected: 3) {
-                do throws(ISO.`13616`.IBAN.Error) { Benchmark.consume(try ISO.`13616`.IBAN(text)) } catch {}
+            Self.record("ISO.`13616`.`1`.IBAN.init(_:)", expected: 3) {
+                do throws(ISO.`13616`.`1`.IBAN.Error) { Benchmark.consume(try ISO.`13616`.`1`.IBAN(text)) } catch {}
             }
         }
 
         @Test
         func `IBAN country from text`() {
             let text = "DE"
-            Self.record("ISO.`13616`.IBAN.Country.init(_:)", expected: 0) {
-                do throws(ISO.`13616`.IBAN.Country.Error) { Benchmark.consume(try ISO.`13616`.IBAN.Country(text)) } catch {}
+            Self.record("ISO.`13616`.`1`.IBAN.Country.init(_:)", expected: 0) {
+                do throws(ISO.`13616`.`1`.IBAN.Country.Error) { Benchmark.consume(try ISO.`13616`.`1`.IBAN.Country(text)) } catch {}
             }
         }
 
         @Test
         func `IBAN country`() throws {
-            let iban = try ISO.`13616`.IBAN(Self.text)
-            Self.record("ISO.`13616`.IBAN.country", expected: 0) { Benchmark.consume(iban.country) }
+            let iban = try ISO.`13616`.`1`.IBAN(Self.text)
+            Self.record("ISO.`13616`.`1`.IBAN.country", expected: 0) { Benchmark.consume(iban.country) }
         }
 
         @Test
         func `IBAN check`() throws {
-            let iban = try ISO.`13616`.IBAN(Self.text)
-            Self.record("ISO.`13616`.IBAN.check", expected: 0) { Benchmark.consume(iban.check) }
+            let iban = try ISO.`13616`.`1`.IBAN(Self.text)
+            Self.record("ISO.`13616`.`1`.IBAN.check", expected: 0) { Benchmark.consume(iban.check) }
         }
 
         @Test
         func `IBAN bban`() throws {
-            let iban = try ISO.`13616`.IBAN(Self.text)
-            Self.record("ISO.`13616`.IBAN.bban", expected: 0) { Benchmark.consume(iban.bban) }
+            let iban = try ISO.`13616`.`1`.IBAN(Self.text)
+            Self.record("ISO.`13616`.`1`.IBAN.bban", expected: 0) { Benchmark.consume(iban.bban) }
         }
 
         @Test
         func `IBAN paper`() throws {
-            let iban = try ISO.`13616`.IBAN(Self.text)
-            Self.record("ISO.`13616`.IBAN.paper", expected: 1) { Benchmark.consume(iban.paper) }
+            let iban = try ISO.`13616`.`1`.IBAN(Self.text)
+            Self.record("ISO.`13616`.`1`.IBAN.paper", expected: 1) { Benchmark.consume(iban.paper) }
         }
 
         @Test
         func `IBAN description`() throws {
-            let iban = try ISO.`13616`.IBAN(Self.text)
-            Self.record("ISO.`13616`.IBAN.description", expected: 0) { Benchmark.consume(iban.description) }
+            let iban = try ISO.`13616`.`1`.IBAN(Self.text)
+            Self.record("ISO.`13616`.`1`.IBAN.description", expected: 0) { Benchmark.consume(iban.description) }
         }
 
         @Test
         func `IBAN decoded`() {
             let decoder = Single(text: Self.text)
-            Self.record("ISO.`13616`.IBAN.init(from:)", expected: 3) {
-                do { Benchmark.consume(try ISO.`13616`.IBAN(from: decoder)) } catch {}
+            Self.record("ISO.`13616`.`1`.IBAN.init(from:)", expected: 3) {
+                do { Benchmark.consume(try ISO.`13616`.`1`.IBAN(from: decoder)) } catch {}
             }
         }
 
         @Test
         func `IBAN encoded`() throws {
-            let iban = try ISO.`13616`.IBAN(Self.text)
+            let iban = try ISO.`13616`.`1`.IBAN(Self.text)
             let encoder = Single(text: "")
-            Self.record("ISO.`13616`.IBAN.encode(to:)", expected: 0) {
+            Self.record("ISO.`13616`.`1`.IBAN.encode(to:)", expected: 0) {
                 do { try iban.encode(to: encoder) } catch {}
                 Benchmark.consume(iban)
             }

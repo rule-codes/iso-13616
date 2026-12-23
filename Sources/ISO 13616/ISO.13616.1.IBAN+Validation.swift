@@ -1,12 +1,12 @@
 import ISO_7064
 
-extension ISO.`13616`.IBAN {
-    public init(_ text: some StringProtocol) throws(ISO.`13616`.IBAN.Error) {
+extension ISO.`13616`.`1`.IBAN {
+    public init(_ text: some StringProtocol) throws(ISO.`13616`.`1`.IBAN.Error) {
         let value = try Self.electronic(text)
         let country = String(value.prefix(2))
-        let code: ISO.`13616`.IBAN.Country
-        do throws(ISO.`13616`.IBAN.Country.Error) {
-            code = try ISO.`13616`.IBAN.Country(country)
+        let code: ISO.`13616`.`1`.IBAN.Country
+        do throws(ISO.`13616`.`1`.IBAN.Country.Error) {
+            code = try ISO.`13616`.`1`.IBAN.Country(country)
         } catch {
             throw .unregisteredCountry(country)
         }
@@ -32,10 +32,10 @@ extension ISO.`13616`.IBAN {
     }
 }
 
-extension ISO.`13616`.IBAN {
+extension ISO.`13616`.`1`.IBAN {
     private static func electronic(
         _ text: some StringProtocol
-    ) throws(ISO.`13616`.IBAN.Error) -> String {
+    ) throws(ISO.`13616`.`1`.IBAN.Error) -> String {
         for byte in text.utf8 {
             switch byte {
             case UInt8(ascii: "A")...UInt8(ascii: "Z"), UInt8(ascii: "0")...UInt8(ascii: "9"), UInt8(ascii: " "):

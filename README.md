@@ -28,7 +28,9 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 ### ISO_13616
 
 - `ISO.13616` (enum)
-- `ISO.13616.IBAN` (struct)
-- `ISO.13616.IBAN.Country` (enum)
-- `ISO.13616.IBAN.Country.Error` (enum)
-- `ISO.13616.IBAN.Error` (enum)
+- `ISO.13616.1` (enum)
+- `ISO.13616.1.IBAN` (struct)
+- `ISO.13616.1.IBAN.Country` (enum)
+- `ISO.13616.1.IBAN.Country.Error` (enum)
+- `ISO.13616.1.IBAN.Error` (enum)
+- `ISO.13616.IBAN` (typealias)

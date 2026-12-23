@@ -1,4 +1,4 @@
-extension ISO.`13616`.IBAN {
+extension ISO.`13616`.`1`.IBAN {
     public var check: Substring {
         value.dropFirst(2).prefix(2)
     }
