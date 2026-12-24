@@ -1,6 +1,6 @@
 extension ISO.`13616`.Registry {
     internal static func length(of structure: [ISO.`13616`.Registry.Run]) -> Int {
-        structure.map(\.count).reduce(0, +)
+        structure.lazy.map(\.count).reduce(0, +)
     }
 
     internal static func matches(_ bban: Substring, _ structure: [ISO.`13616`.Registry.Run]) -> Bool {
