@@ -1,6 +1,6 @@
 # iso-13616
 
-Use this package when you need to check that an IBAN is well formed before you store it or send it on.
+Use this package when you write a Swift package for a part of ISO 13616, on the international bank account number, and need the shared namespace or the registry of its structure per country.
 
 Class: standard.
 
@@ -28,9 +28,6 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 ### ISO_13616
 
 - `ISO.13616` (enum)
-- `ISO.13616.1` (enum)
-- `ISO.13616.1.IBAN` (struct)
-- `ISO.13616.1.IBAN.Country` (enum)
-- `ISO.13616.1.IBAN.Country.Error` (enum)
-- `ISO.13616.1.IBAN.Error` (enum)
-- `ISO.13616.IBAN` (typealias)
+- `ISO.13616.Registry` (enum)
+- `ISO.13616.Registry.Run` (struct)
+- `ISO.13616.Registry.Run.Kind` (enum)

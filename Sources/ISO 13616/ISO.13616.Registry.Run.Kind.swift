@@ -1,5 +1,5 @@
 extension ISO.`13616`.Registry.Run {
-    internal enum Kind: Sendable {
+    public enum Kind: Sendable {
         case digits
         case letters
         case alphanumerics
