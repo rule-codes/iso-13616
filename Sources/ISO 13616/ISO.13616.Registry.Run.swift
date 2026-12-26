@@ -10,3 +10,6 @@ extension ISO.`13616`.Registry {
         }
     }
 }
+
+extension ISO.`13616`.Registry.Run: Swift.Equatable {}
+extension ISO.`13616`.Registry.Run: Swift.Hashable {}
